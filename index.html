@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messi — The Greatest of All Time</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8a65 25%, #ffb347 50%, #ff7eb3 75%, #ff9a76 100%);
+            background-size: 400% 400%;
+            animation: sunsetShift 15s ease infinite;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        @keyframes sunsetShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .bg-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 107, 157, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 179, 71, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255, 126, 179, 0.2) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            z-index: 1000;
+            padding: 0 2rem;
+        }
+        
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            cursor: pointer;
+        }
+        
+        .logo span {
+            background: linear-gradient(135deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+        }
+        
+        .nav-links li a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+        
+        .nav-links li a:hover,
+        .nav-links li a.active {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+        
+        /* Main Content */
+        main {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 90px 2rem 4rem;
+        }
+        
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 0.5s ease; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+        }
+        
+        .hero-avatar {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, #75aadb, #fff, #75aadb);
+            padding: 6px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3), 0 0 80px rgba(255,255,255,0.2);
+            overflow: hidden;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 10px 40px rgba(0,0,0,0.3), 0 0 60px rgba(255,255,255,0.1); }
+            to { box-shadow: 0 10px 40px rgba(0,0,0,0.3), 0 0 100px rgba(255,215,0,0.3); }
+        }
+        
+        .hero-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: -2px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            margin-bottom: 0.5rem;
+        }
+        
+        .hero .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .hero .jersey-num {
+            font-size: 6rem;
+            font-weight: 900;
+            opacity: 0.15;
+            position: absolute;
+            top: 80px;
+            right: 10%;
+            pointer-events: none;
+        }
+        
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+        
+        .stat-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            background: rgba(255,255,255,0.25);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .stat-card .number {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .stat-card .label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Section Titles */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 4rem 0 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid rgba(255,255,255,0.3);
+        }
+        
+        /* Blog Posts */
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .post-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+        
+        .post-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+        }
+        
+        .post-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #75aadb, #fff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+        
+        .post-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .post-content {
+            padding: 1.5rem;
+        }
+        
+        .post-date {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-bottom: 0.5rem;
+        }
+        
+        .post-content h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+        
+        .post-content p {
+            opacity: 0.85;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        /* Achievements */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .achievement-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.4s;
+        }
+        
+        .achievement-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+        }
+        
+        .achievement-img {
+            width: 100%;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .achievement-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .achievement-img .trophy-icon {
+            font-size: 5rem;
+            position: absolute;
+        }
+        
+        .achievement-content {
+            padding: 1.5rem;
+        }
+        
+        .achievement-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #ffd700;
+        }
+        
+        .achievement-content .year {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            margin-bottom: 0.8rem;
+        }
+        
+        .achievement-content p {
+            opacity: 0.85;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        /* Trophies Table */
+        .trophies-table {
+            width: 100%;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.2);
+            margin: 2rem 0;
+        }
+        
+        .trophies-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .trophies-table th,
+        .trophies-table td {
+            padding: 1.2rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .trophies-table th {
+            background: rgba(255,255,255,0.2);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+        
+        .trophies-table tr:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .trophy-count {
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            color: #333;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-weight: 700;
+            display: inline-block;
+        }
+        
+        /* Match Highlights */
+        .match-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        .match-card:hover {
+            transform: translateX(10px);
+            box-shadow: -10px 0 30px rgba(0,0,0,0.2);
+        }
+        
+        .match-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .match-teams {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        
+        .match-score {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .match-info {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+            opacity: 0.85;
+        }
+        
+        .match-info span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Career Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+            margin: 2rem 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, #fff, rgba(255,255,255,0.2));
+            border-radius: 3px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.4rem;
+            top: 1.8rem;
+            width: 14px;
+            height: 14px;
+            background: #ffd700;
+            border-radius: 50%;
+            border: 3px solid #ff8a65;
+        }
+        
+        .timeline-item .year-badge {
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            color: #333;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-item p {
+            opacity: 0.85;
+            line-height: 1.6;
+        }
+        
+        /* Post View */
+        .post-full {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #fff;
+            text-decoration: none;
+            margin-bottom: 2rem;
+            padding: 0.6rem 1.2rem;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateX(-5px);
+        }
+        
+        .post-full h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .post-full .meta {
+            opacity: 0.7;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .post-full p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            opacity: 0.7;
+            font-size: 0.9rem;
+            margin-top: 4rem;
+        }
+        
+        /* Mobile */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero .jersey-num { display: none; }
+            .posts-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .achievements-grid { grid-template-columns: 1fr; }
+            main { padding: 80px 1rem 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-overlay"></div>
+    
+    <nav>
+        <div class="nav-inner">
+            <div class="logo" onclick="showPage('home')"><span>MESSI 10</span></div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home')" class="nav-link active">Home</a></li>
+                <li><a href="#" onclick="showPage('career')" class="nav-link">Career</a></li>
+                <li><a href="#" onclick="showPage('trophies')" class="nav-link">Trophies</a></li>
+                <li><a href="#" onclick="showPage('matches')" class="nav-link">Matches</a></li>
+                <li><a href="#" onclick="showPage('achievements')" class="nav-link">Achievements</a></li>
+                <li><a href="#" onclick="showPage('blog')" class="nav-link">Blog</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <!-- HOME PAGE -->
+        <div id="home" class="page active">
+            <div class="hero">
+                <div class="jersey-num">10</div>
+                <div class="hero-avatar">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg" alt="Lionel Messi" onerror="this.style.display='none'; this.parentElement.innerHTML='10'; this.parentElement.style.fontSize='5rem'; this.parentElement.style.fontWeight='900'; this.parentElement.style.display='flex'; this.parentElement.style.alignItems='center'; this.parentElement.style.justifyContent='center';">
+                </div>
+                <h1>Lionel Messi</h1>
+                <p class="subtitle">The Greatest of All Time 🐐</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number">830+</div>
+                    <div class="label">Career Goals</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">370+</div>
+                    <div class="label">Assists</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">45</div>
+                    <div class="label">Trophies</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">8</div>
+                    <div class="label">Ballon d'Or</div>
+                </div>
+            </div>
+
+            <h2 class="section-title">Latest Match Highlights</h2>
+            
+            <div class="match-card">
+                <div class="match-header">
+                    <div class="match-teams">Inter Miami vs New York Red Bulls</div>
+                    <div class="match-score">3 - 1</div>
+                </div>
+                <p>Messi scored a brilliant free-kick and provided an assist in a dominant performance</p>
+                <div class="match-info">
+                    <span>⚽ 2 Goals</span>
+                    <span>🅰️ 1 Assist</span>
+                    <span>👟 89% Pass Accuracy</span>
+                    <span>⭐ Man of the Match</span>
+                </div>
+            </div>
+
+            <div class="match-card">
+                <div class="match-header">
+                    <div class="match-teams">Argentina vs Colombia</div>
+                    <div class="match-score">1 - 0</div>
+                </div>
+                <p>A crucial Copa America qualifier — Messi's magic decided the match with a stunning solo goal</p>
+                <div class="match-info">
+                    <span>⚽ 1 Goal</span>
+                    <span>🅰️ 0 Assists</span>
+                    <span>👟 92% Pass Accuracy</span>
+                    <span>⭐ Man of the Match</span>
+                </div>
+            </div>
+
+            <div class="match-card">
+                <div class="match-header">
+                    <div class="match-teams">Inter Miami vs Atlanta United</div>
+                    <div class="match-score">4 - 2</div>
+                </div>
+                <p>A hat-trick masterclass from Messi including a 30-yard screamer</p>
+                <div class="match-info">
+                    <span>⚽ 3 Goals</span>
+                    <span>🅰️ 1 Assist</span>
+                    <span>👟 94% Pass Accuracy</span>
+                    <span>⭐ Man of the Match</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CAREER PAGE -->
+        <div id="career" class="page">
+            <h2 class="section-title">Career Timeline</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="year-badge">2004</span>
+                    <h3>Barcelona Debut</h3>
+                    <p>At just 17 years old, Messi made his official debut for FC Barcelona, marking the beginning of a legendary career.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="year-badge">2009</span>
+                    <h3>First Ballon d'Or</h3>
+                    <p>Won his first Ballon d'Or at age 22, becoming one of the youngest ever recipients. Part of Barcelona's historic sextuple-winning season.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="year-badge">2012</span>
+                    <h3>91 Goals in a Calendar Year</h3>
+                    <p>Broke Gerd Müller's record by scoring an incredible 91 goals in a single calendar year — a record that still stands today.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="year-badge">2015</span>
+                    <h3>Second Treble</h3>
+                    <p>Led Barcelona to La Liga, Copa del Rey, and Champions League glory. The MSN trio (Messi, Suárez, Neymar) became legendary.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="year-badge">2021</span>
+                    <h3>Copa America Champion</h3>
+                    <p>Finally won his first major international trophy with Argentina at the Copa America, defeating Brazil in the final at the Maracanã.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="year-badge">2022</span>
+                    <h3>World Cup Winner 🏆</h3>
+                    <p>The crowning moment — Messi led Argentina to World Cup glory in Qatar, scoring 7 goals and winning the Golden Ball. Widely considered the greatest World Cup final ever played.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="year-badge">2023</span>
+                    <h3>8th Ballon d'Or & MLS Move</h3>
+                    <p>Won his record-extending 8th Ballon d'Or after the World Cup triumph. Later joined Inter Miami, bringing magic to Major League Soccer.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="year-badge">2025</span>
+                    <h3>Still Dominating</h3>
+                    <p>Continues to break records and inspire millions. The GOAT story continues with Inter Miami and Argentina.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TROPHIES PAGE -->
+        <div id="trophies" class="page">
+            <h2 class="section-title">Trophy Cabinet</h2>
+            
+            <div class="trophies-table">
+                <table>
+                    <tr>
+                        <th>Trophy</th>
+                        <th>Count</th>
+                        <th>Years</th>
+                    </tr>
+                    <tr><td>🏆 FIFA World Cup</td><td><span class="trophy-count">1</span></td><td>2022</td></tr>
+                    <tr><td>🏆 Copa America</td><td><span class="trophy-count">2</span></td><td>2021, 2024</td></tr>
+                    <tr><td>🏆 UEFA Champions League</td><td><span class="trophy-count">4</span></td><td>2006, 2009, 2011, 2015</td></tr>
+                    <tr><td>🏆 La Liga</td><td><span class="trophy-count">10</span></td><td>2005–2021</td></tr>
+                    <tr><td>🏆 Copa del Rey</td><td><span class="trophy-count">7</span></td><td>2009–2021</td></tr>
+                    <tr><td>🏆 FIFA Club World Cup</td><td><span class="trophy-count">3</span></td><td>2009, 2011, 2015</td></tr>
+                    <tr><td>🏆 UEFA Super Cup</td><td><span class="trophy-count">3</span></td><td>2009, 2011, 2015</td></tr>
+                    <tr><td>🏆 Supercopa de España</td><td><span class="trophy-count">8</span></td><td>2006–2018</td></tr>
+                    <tr><td>🏆 Leagues Cup</td><td><span class="trophy-count">1</span></td><td>2023</td></tr>
+                    <tr><td>🏆 Finalissima</td><td><span class="trophy-count">1</span></td><td>2022</td></tr>
+                    <tr><td>🏆 Olympic Gold Medal</td><td><span class="trophy-count">1</span></td><td>2008</td></tr>
+                    <tr><td>🏆 U-20 World Cup</td><td><span class="trophy-count">1</span></td><td>2005</td></tr>
+                </table>
+            </div>
+            
+            <div class="stats-grid" style="margin-top: 3rem;">
+                <div class="stat-card">
+                    <div class="number">45</div>
+                    <div class="label">Total Trophies</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">35+</div>
+                    <div class="label">Major Trophies</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">8</div>
+                    <div class="label">Ballon d'Or</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">6</div>
+                    <div class="label">European Golden Shoes</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MATCHES PAGE -->
+        <div id="matches" class="page">
+            <h2 class="section-title">Recent Matches</h2>
+            
+            <div class="match-card">
+                <div class="match-header">
+                    <div class="match-teams">Inter Miami vs New York Red Bulls</div>
+                    <div class="match-score">3 - 1</div>
+                </div>
+                <p>Messi scored a brilliant free-kick and provided an assist in a dominant performance. The crowd erupted as he curled it into the top corner.</p>
+                <div class="match-info">
+                    <span>📅 2025</span>
+                    <span>⚽ 2 Goals</span>
+                    <span>🅰️ 1 Assist</span>
+                    <span>👟 89% Pass Accuracy</span>
+                    <span>⭐ MOTM</span>
+                </div>
+            </div>
+
+            <div class="match-card">
+                <div class="match-header">
+                    <div class="match-teams">Argentina vs Colombia</div>
+                    <div class="match-score">1 - 0</div>
+                </div>
+                <p>A crucial Copa America qualifier — Messi's magic decided the match with a stunning solo goal, dribbling past three defenders.</p>
+                <div class="match-info">
+                    <span>📅 2025</span>
+                    <span>⚽ 1 Goal</span>
+                    <span>🅰️ 0 Assists</span>
+                    <span>👟 92% Pass Accuracy</span>
+                    <span>⭐ MOTM</span>
+                </div>
+            </div>
+
+            <div class="match-card">
+                <div class="match-header">
+                    <div class="match-teams">Inter Miami vs Atlanta United</div>
+                    <div class="match-score">4 - 2</div>
+                </div>
+                <p>A hat-trick masterclass from Messi including a 30-yard screamer that left the goalkeeper with no chance. Pure poetry in motion.</p>
+                <div class="match-info">
+                    <span>📅 2025</span>
+                    <span>⚽ 3 Goals</span>
+                    <span>🅰️ 1 Assist</span>
+                    <span>👟 94% Pass Accuracy</span>
+                    <span>⭐ MOTM</span>
+                </div>
+            </div>
+
+            <div class="match-card">
+                <div class="match-header">
+                    <div class="match-teams">Inter Miami vs LA Galaxy</div>
+                    <div class="match-score">2 - 2</div>
+                </div>
+                <p>Messi scored a stunning goal and set up the equalizer with a perfect through ball in a thrilling MLS encounter.</p>
+                <div class="match-info">
+                    <span>📅 2025</span>
+                    <span>⚽ 1 Goal</span>
+                    <span>🅰️ 1 Assist</span>
+                    <span>👟 91% Pass Accuracy</span>
+                </div>
+            </div>
+
+            <div class="match-card">
+                <div class="match-header">
+                    <div class="match-teams">Argentina vs Brazil</div>
+                    <div class="match-score">2 - 1</div>
+                </div>
+                <p>Messi was instrumental in Argentina's victory over their rivals, scoring from the penalty spot and creating countless chances.</p>
+                <div class="match-info">
+                    <span>📅 2024</span>
+                    <span>⚽ 1 Goal</span>
+                    <span>🅰️ 0 Assists</span>
+                    <span>👟 88% Pass Accuracy</span>
+                    <span>⭐ MOTM</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACHIEVEMENTS PAGE -->
+        <div id="achievements" class="page">
+            <h2 class="section-title">Greatest Achievements</h2>
+            
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <div class="achievement-img">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/2022_FIFA_World_Cup_France_4%E2%80%931_Argentina_-_Lionel_Messi.jpg/440px-2022_FIFA_World_Cup_France_4%E2%80%931_Argentina_-_Lionel_Messi.jpg" alt="Messi at World Cup" onerror="this.parentElement.innerHTML='<span class=\\'trophy-icon\\'>🏆</span>'">
+                    </div>
+                    <div class="achievement-content">
+                        <h3>FIFA World Cup Winner</h3>
+                        <div class="year">December 18, 2022 — Lusail Stadium, Qatar</div>
+                        <p>The moment that completed football. Messi lifted the World Cup after an unforgettable final against France, scoring twice and converting in the penalty shootout. Widely regarded as the greatest World Cup final ever played.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-img">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Lionel_Messi%2C_Player_of_Argentina_national_football_team%2C_won_his_eighth_Ballon_d%27Or_on_30_October_2023._%28cropped%29.jpg/440px-Lionel_Messi%2C_Player_of_Argentina_national_football_team%2C_won_his_eighth_Ballon_d%27Or_on_30_October_2023._%28cropped%29.jpg" alt="Messi with 8th Ballon d'Or" onerror="this.parentElement.innerHTML='<span class=\\'trophy-icon\\'>⚽</span>'">
+                    </div>
+                    <div class="achievement-content">
+                        <h3>8× Ballon d'Or</h3>
+                        <div class="year">2009, 2010, 2011, 2012, 2015, 2019, 2021, 2023</div>
+                        <p>The most Ballon d'Or awards in history. A testament to over 15 years of sustained excellence at the highest level. No other player has come close to this record.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-img">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Lionel_Messi_WC2022.jpg/440px-Lionel_Messi_WC2022.jpg" alt="Messi with Golden Ball" onerror="this.parentElement.innerHTML='<span class=\\'trophy-icon\\'>🥇</span>'">
+                    </div>
+                    <div class="achievement-content">
+                        <h3>World Cup Golden Ball</h3>
+                        <div class="year">2014 & 2022</div>
+                        <p>Awarded the best player of the tournament at two different World Cups. In 2022, he scored 7 goals and provided 3 assists in 7 matches, carrying Argentina to glory.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-img">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Lionel_Messi_2014_Gasparin.jpg/440px-Lionel_Messi_2014_Gasparin.jpg" alt="Messi scoring in 2012" onerror="this.parentElement.innerHTML='<span class=\\'trophy-icon\\'>9️⃣1️⃣</span>'">
+                    </div>
+                    <div class="achievement-content">
+                        <h3>91 Goals in a Calendar Year</h3>
+                        <div class="year">2012</div>
+                        <p>Broke Gerd Müller's 40-year-old record by scoring 91 goals in a single calendar year. This is widely considered one of the most unbreakable records in sports history.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-img">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Lionel_Messi_vs_Ghana_2022.jpg/440px-Lionel_Messi_vs_Ghana_2022.jpg" alt="Messi with Argentina" onerror="this.parentElement.innerHTML='<span class=\\'trophy-icon\\'>🇦🇷</span>'">
+                    </div>
+                    <div class="achievement-content">
+                        <h3>Copa America Champion (2×)</h3>
+                        <div class="year">2021 & 2024</div>
+                        <p>Finally ended Argentina's 28-year trophy drought in 2021 at the Maracanã, then successfully defended the title in 2024. The 2021 victory was a turning point in his international career.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-img">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Lionel_Messi.jpg/440px-Lionel_Messi.jpg" alt="Messi with Golden Boot" onerror="this.parentElement.innerHTML='<span class=\\'trophy-icon\\'>👟</span>'">
+                    </div>
+                    <div class="achievement-content">
+                        <h3>6× European Golden Shoe</h3>
+                        <div class="year">2010, 2012, 2013, 2017, 2018, 2019</div>
+                        <p>The most European Golden Shoe awards ever won. Given to the top scorer across all European leagues — a remarkable feat considering the quality of competition.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOG PAGE -->
+        <div id="blog" class="page">
+            <h2 class="section-title">Blog Articles</h2>
+            
+            <div class="posts-grid">
+                <div class="post-card" onclick="showPage('blog1')">
+                    <div class="post-image">🏆</div>
+                    <div class="post-content">
+                        <div class="post-date">May 4, 2026</div>
+                        <h3>The Day Messi Won the World Cup</h3>
+                        <p>Reliving the greatest World Cup final ever played — how Messi finally got his hands on the trophy that eluded him.</p>
+                    </div>
+                </div>
+
+                <div class="post-card" onclick="showPage('blog2')">
+                    <div class="post-image">⚽</div>
+                    <div class="post-content">
+                        <div class="post-date">May 3, 2026</div>
+                        <h3>Messi in MLS: Impact & Legacy</h3>
+                        <p>How Messi's move to Inter Miami transformed Major League Soccer and inspired a whole new generation.</p>
+                    </div>
+                </div>
+
+                <div class="post-card" onclick="showPage('blog3')">
+                    <div class="post-image">🐐</div>
+                    <div class="post-content">
+                        <div class="post-date">May 1, 2026</div>
+                        <h3>Messi vs Ronaldo: The Debate is Over</h3>
+                        <p>With the World Cup in his cabinet, why the greatest of all time conversation is finally settled.</p>
+                    </div>
+                </div>
+
+                <div class="post-card" onclick="showPage('blog4')">
+                    <div class="post-image">📊</div>
+                    <div class="post-content">
+                        <div class="post-date">April 28, 2026</div>
+                        <h3>Messi's Numbers That Will Never Be Broken</h3>
+                        <p>From 91 goals in a year to 8 Ballon d'Ors — the records that may stand forever.</p>
+                    </div>
+                </div>
+
+                <div class="post-card" onclick="showPage('blog5')">
+                    <div class="post-image">🇦🇷</div>
+                    <div class="post-content">
+                        <div class="post-date">April 25, 2026</div>
+                        <h3>From Rosario to the World: Messi's Journey</h3>
+                        <p>The incredible story of a boy from Rosario who became the greatest footballer of all time.</p>
+                    </div>
+                </div>
+
+                <div class="post-card" onclick="showPage('blog6')">
+                    <div class="post-image">🏟️</div>
+                    <div class="post-content">
+                        <div class="post-date">April 20, 2026</div>
+                        <h3>Messi's Greatest Goals: A Definitive Ranking</h3>
+                        <p>From the Getafe solo run to the Copa America final free-kick — ranking his top 10 goals ever.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOG POST VIEWS -->
+        <div id="blog1" class="page">
+            <span class="back-btn" onclick="showPage('blog')">← Back to Blog</span>
+            <div class="post-full">
+                <h1>The Day Messi Won the World Cup</h1>
+                <div class="meta">May 4, 2026 · 5 min read</div>
+                <p>December 18, 2022. Lusail Stadium, Qatar. A date etched forever in football history.</p>
+                <p>Messi walked onto the pitch knowing this was likely his last chance. At 35 years old, the weight of a nation's expectations on his shoulders for over a decade. And what followed was the greatest World Cup final ever played.</p>
+                <p>Argentina went up 2-0, with Messi converting a penalty and setting up Di María for a beautiful second goal. But France had other plans. Mbappé scored twice in 97 seconds, sending the final to extra time.</p>
+                <p>Messi wasn't done. He scored again in the 108th minute — his second of the match — putting Argentina ahead once more. Mbappé equalized with another penalty, completing his hat-trick and forcing a penalty shootout.</p>
+                <p>When Gonzalo Montiel scored the winning penalty, Messi collapsed to his knees. The boy from Rosario had finally done it. The World Cup was his.</p>
+                <p>He scored 7 goals in 7 matches, won the Golden Ball, and cemented his legacy as the greatest of all time. It wasn't just a victory — it was the perfect ending to the perfect story.</p>
+            </div>
+        </div>
+
+        <div id="blog2" class="page">
+            <span class="back-btn" onclick="showPage('blog')">← Back to Blog</span>
+            <div class="post-full">
+                <h1>Messi in MLS: Impact & Legacy</h1>
+                <div class="meta">May 3, 2026 · 4 min read</div>
+                <p>When Messi announced he was joining Inter Miami in 2023, the football world exploded. The greatest player of all time was coming to Major League Soccer.</p>
+                <p>The impact was immediate. Ticket prices skyrocketed. TV ratings doubled. Every stadium Messi visited sold out within minutes. He brought a level of attention to MLS that the league had never seen.</p>
+                <p>On the pitch, he was magical. He won the Leagues Cup in his first tournament, scoring in the final. His free-kicks, his dribbling, his vision — everything was world-class.</p>
+                <p>But more than the stats, Messi changed the mentality of American soccer. Young players who grew up watching him on TV were now seeing him live. A whole new generation fell in love with the beautiful game.</p>
+                <p>MLS will never be the same. And it's all because of Messi.</p>
+            </div>
+        </div>
+
+        <div id="blog3" class="page">
+            <span class="back-btn" onclick="showPage('blog')">← Back to Blog</span>
+            <div class="post-full">
+                <h1>Messi vs Ronaldo: The Debate is Over</h1>
+                <div class="meta">May 1, 2026 · 3 min read</div>
+                <p>For over 15 years, it was the biggest debate in football: Messi or Ronaldo? Two players who pushed each other to incredible heights.</p>
+                <p>Ronaldo's achievements are undeniable — 5 Champions League titles, 5 Ballon d'Or awards, and the all-time international goalscoring record. An incredible athlete and competitor.</p>
+                <p>But Messi's resume, especially after the 2022 World Cup, simply cannot be matched. 8 Ballon d'Ors. The World Cup. Copa America twice. 91 goals in a calendar year. More assists than anyone in football history.</p>
+                <p>What separates Messi isn't just the trophies — it's the way he plays. The vision, the dribbling, the ability to make the impossible look effortless. He doesn't just score goals — he creates art.</p>
+                <p>The World Cup was the final piece. The debate is over. Messi is the GOAT.</p>
+            </div>
+        </div>
+
+        <div id="blog4" class="page">
+            <span class="back-btn" onclick="showPage('blog')">← Back to Blog</span>
+            <div class="post-full">
+                <h1>Messi's Numbers That Will Never Be Broken</h1>
+                <div class="meta">April 28, 2026 · 4 min read</div>
+                <p>Some records are made to be broken. Messi's records? Not so much.</p>
+                <p><strong>91 goals in a calendar year (2012)</strong> — Gerd Müller's record of 85 stood for 40 years. Messi smashed it by 6 goals. This may never be broken.</p>
+                <p><strong>8 Ballon d'Or awards</strong> — The next closest player has 5 (Ronaldo). Messi's 8 is simply untouchable.</p>
+                <p><strong>6 European Golden Shoes</strong> — No one else has more than 2. This record shows his consistency as a goalscorer across multiple seasons.</p>
+                <p><strong>Most goals for a single club</strong> — 672 goals for Barcelona. In the modern era of football, with player movement at an all-time high, this record will likely stand forever.</p>
+                <p><strong>Most assists in football history</strong> — Over 370 career assists. While everyone focuses on his goals, his playmaking ability is arguably just as legendary.</p>
+                <p>These aren't just numbers — they're a testament to a player who operated on a level we may never see again.</p>
+            </div>
+        </div>
+
+        <div id="blog5" class="page">
+            <span class="back-btn" onclick="showPage('blog')">← Back to Blog</span>
+            <div class="post-full">
+                <h1>From Rosario to the World: Messi's Journey</h1>
+                <div class="meta">April 25, 2026 · 5 min read</div>
+                <p>Lionel Andrés Messi was born on June 24, 1987, in Rosario, Argentina. A small boy with big dreams and an even bigger talent.</p>
+                <p>Diagnosed with a growth hormone deficiency at age 10, Messi's family couldn't afford the treatment. FC Barcelona saw his potential and agreed to pay for it, bringing the young Messi to Spain.</p>
+                <p>At 13, Messi left everything behind — his family, his friends, his country — to join La Masia, Barcelona's famous youth academy. He was homesick, but his talent was undeniable.</p>
+                <p>By 17, he was playing for the first team. By 20, he was one of the best players in the world. By 22, he had won his first Ballon d'Or.</p>
+                <p>The rest is history. Over 700 goals for Barcelona. 4 Champions League titles. 10 La Liga trophies. And finally, the World Cup with Argentina in 2022.</p>
+                <p>From a small boy in Rosario who needed medical treatment just to grow, to the greatest footballer who ever lived. Messi's journey is the greatest story football has ever told.</p>
+            </div>
+        </div>
+
+        <div id="blog6" class="page">
+            <span class="back-btn" onclick="showPage('blog')">← Back to Blog</span>
+            <div class="post-full">
+                <h1>Messi's Greatest Goals: A Definitive Ranking</h1>
+                <div class="meta">April 20, 2026 · 6 min read</div>
+                <p>With over 830 career goals, picking the best is impossible. But these are the ones that defined his legacy.</p>
+                <p><strong>1. vs Getape (2007)</strong> — The goal that announced him to the world. A solo run from his own half, dribbling past five players and the goalkeeper. It looked like Maradona's "Goal of the Century" — but Messi was just 19.</p>
+                <p><strong>2. vs Athletic Bilbao (2015 Copa del Rey Final)</strong> — Starting from his own half again, Messi dribbled past three defenders before slotting it home. The entire Athletic Bilbao team could only watch in disbelief.</p>
+                <p><strong>3. vs Nigeria (2018 World Cup)</strong> — A right-footed screamer from outside the box. When Messi scores with his weaker foot in a World Cup, you know it's special.</p>
+                <p><strong>4. Free-kick vs Ecuador (2017)</strong> — A last-minute hat-trick to send Argentina to the World Cup. The free-kick that sealed his hat-trick was pure perfection.</p>
+                <p><strong>5. vs France (2022 World Cup Final)</strong> — The goal that put Argentina ahead in the greatest final ever. Calm, composed, world-class.</p>
+                <p>Every goal tells a story. Every story adds to the legend.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Built with ❤️ for the GOAT — 2026</p>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            const navMap = {
+                'home': 'Home', 'career': 'Career', 'trophies': 'Trophies',
+                'matches': 'Matches', 'achievements': 'Achievements', 'blog': 'Blog'
+            };
+            const activeNav = navMap[pageId] || (pageId.startsWith('blog') ? 'Blog' : 'Home');
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.textContent === activeNav) link.classList.add('active');
+            });
+        }
+    </script>
+</body>
+</html>
